@@ -3,21 +3,128 @@ import { useState, useEffect } from 'react'
 
 
 const mangasIniciais = [
-  { id: 1, titulo: 'Mob Psycho 100', volume: 6, autor: 'ONE', capa: '/capas/mob-psycho-6.jpg' },
-  { id: 2, titulo: 'O Cara que Estou a Fim Não é um Cara?!', volume: 2, autor: 'Sumiko Arai', capa: '/capas/cara-2.png' },
-  { id: 3, titulo: 'Dandadan', volume: 5, autor: 'Yukinobu Tatsu', capa: '/capas/dandadan-5.jpg' },
-  { id: 4, titulo: 'BLAME!', volume: 1, autor: 'Tsutomu Nihei', capa: '/capas/blame-1.jpg' },
-  { id: 5, titulo: 'Boa Noite Punpun', volume: 3, autor: 'Inio Asano', capa: '/capas/punpun-3.jpg' },
-  { id: 6, titulo: 'Boa Noite Punpun', volume: 2, autor: 'Inio Asano', capa: '/capas/punpun-2.jpg' },
-  { id: 7, titulo: 'Vagabond', volume: 4, autor: 'Takehiko Inoue', capa: '/capas/vagabond-4.jpg' },
-  { id: 8, titulo: 'Dandadan', volume: 6, autor: 'Yukinobu Tatsu', capa: '/capas/dandadan-6.jpg' },
-  { id: 9, titulo: 'Ayashimon', volume: 1, autor: 'Yuji Kaku', capa: '/capas/ayashimon-1.jpg' },
-  { id: 10, titulo: 'Naruto Gold', volume: 12, autor: 'Masashi Kishimoto', capa: '/capas/naruto-12.jpg' },
-  { id: 11, titulo: 'Vagabond', volume: 1, autor: 'Takehiko Inoue', capa: '/capas/vagabond-1.jpg' },
-  { id: 12, titulo: 'Chainsaw Man', volume: 1, autor: 'Tatsuki Fujimoto', capa: '/capas/chainsaw-1.jpg' },
-  { id: 13, titulo: 'Boa Noite Punpun', volume: 1, autor: 'Inio Asano', capa: '/capas/punpun-1.jpg' },
-  { id: 14, titulo: 'Fire Punch', volume: 1, autor: 'Tatsuki Fujimoto', capa: '/capas/fire-punch-1.jpg' },
-  { id: 15, titulo: 'Dandadan', volume: 9, autor: 'Yukinobu Tatsu', capa: '/capas/dandadan-9.jpg' },
+  {
+  id: 1,
+  titulo: 'Mob Psycho 100',
+  volume: 6,
+  autor: 'ONE',
+  genero: 'Ação e sobrenatural',
+  paginas: 0,
+  capa: '/capas/mob-psycho-6.jpg'
+},
+ {
+  id: 2,
+  titulo: 'O Cara que Estou a Fim Não é um Cara?!',
+  volume: 2,
+  autor: 'Sumiko Arai',
+  genero: 'Romance',
+  paginas: 0,
+  capa: '/capas/cara-2.png'
+},
+  { id: 3,
+    titulo: 'Dandadan',
+    volume: 5,
+    autor: 'Yukinobu Tatsu',
+    genero: 'Ação e ficção científica',
+    paginas: 0,
+    capa: '/capas/dandadan-5.jpg'
+  },
+  { id: 4,
+    titulo: 'BLAME!',
+    volume: 1,
+    autor: 'Tsutomu Nihei',
+    genero: 'Ficção científica',
+    paginas: 0,
+    capa: '/capas/blame-1.jpg'
+  },
+  { id: 5,
+    titulo: 'Boa Noite Punpun',
+    volume: 3,
+    autor: 'Inio Asano',
+    genero: 'Drama',
+    paginas: 0,
+    capa: '/capas/punpun-3.jpg'
+  },
+  { id: 6,
+    titulo: 'Boa Noite Punpun',
+    volume: 2,
+    autor: 'Inio Asano',
+    genero: 'Drama',
+    paginas: 0,
+    capa: '/capas/punpun-2.jpg'
+  },
+  { id: 7,
+    titulo: 'Vagabond',
+    volume: 4,
+    autor: 'Takehiko Inoue',
+    genero: 'Histórico',
+    paginas: 0,
+    capa: '/capas/vagabond-4.jpg'
+  },
+  { id: 8,
+    titulo: 'Dandadan',
+    volume: 6,
+    autor: 'Yukinobu Tatsu',
+    genero: 'Ação e ficção científica',
+    paginas: 0,
+    capa: '/capas/dandadan-6.jpg'
+  },
+  { id: 9,
+    titulo: 'Ayashimon',
+    volume: 1,
+    autor: 'Yuji Kaku',
+    genero: 'Ação e sobrenatural',
+    paginas: 0,
+    capa: '/capas/ayashimon-1.jpg'
+  },
+  { id: 10,
+    titulo: 'Naruto Gold',
+    volume: 12,
+    autor: 'Masashi Kishimoto',
+    genero: 'Aventura',
+    paginas: 0,
+    capa: '/capas/naruto-12.jpg'
+  },
+  { id: 11,
+    titulo: 'Vagabond',
+    volume: 1,
+    autor: 'Takehiko Inoue',
+    genero: 'Histórico',
+    paginas: 0,
+    capa: '/capas/vagabond-1.jpg'
+  },
+  { id: 12,
+    titulo: 'Chainsaw Man',
+    volume: 1,
+    autor: 'Tatsuki Fujimoto',
+    genero: 'Ação e terror',
+    paginas: 0,
+    capa: '/capas/chainsaw-1.jpg'
+  },
+  { id: 13,
+    titulo: 'Boa Noite Punpun',
+    volume: 1,
+    autor: 'Inio Asano',
+    genero: 'Drama',
+    paginas: 0,
+    capa: '/capas/punpun-1.jpg'
+  },
+  { id: 14,
+    titulo: 'Fire Punch',
+    volume: 1,
+    autor: 'Tatsuki Fujimoto',
+    genero: 'Ficção científica e fantasia',
+    paginas: 0,
+    capa: '/capas/fire-punch-1.jpg'
+  },
+  { id: 15,
+    titulo: 'Dandadan',
+    volume: 9,
+    autor: 'Yukinobu Tatsu',
+    genero: 'Ação e ficção científica',
+    paginas: 0,
+    capa: '/capas/dandadan-9.jpg'
+  },
 ]
 
 
@@ -26,7 +133,20 @@ function App() {
   const mangasSalvos = localStorage.getItem('mangas')
 
   if (mangasSalvos) {
-    return JSON.parse(mangasSalvos)
+    const listaSalva = JSON.parse(mangasSalvos)
+
+    return listaSalva.map((mangaSalvo) => {
+      const mangaInicial = mangasIniciais.find(
+        (manga) => manga.id === mangaSalvo.id
+      )
+
+      return {
+  ...mangaInicial,
+  ...mangaSalvo,
+  genero: mangaSalvo.genero || mangaInicial.genero,
+  paginas: mangaSalvo.paginas || mangaInicial.paginas,
+}
+    })
   }
 
   return mangasIniciais.map((manga) => ({
@@ -280,10 +400,22 @@ const devolverManga = (id) => {
       </p>
 
       <p>
-        <strong>Volume:</strong> {selecionado.volume}
-      </p>
+  <strong>Volume:</strong> {selecionado.volume}
+</p>
 
-      <p>
+{selecionado.genero && (
+  <p>
+    <strong>Gênero:</strong> {selecionado.genero}
+  </p>
+)}
+
+{selecionado.paginas > 0 && (
+  <p>
+    <strong>Páginas:</strong> {selecionado.paginas}
+  </p>
+)}
+
+<p>
   <strong>Status:</strong> {selecionado.status}
 </p>
     </div>
