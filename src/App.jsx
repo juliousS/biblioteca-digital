@@ -157,6 +157,7 @@ function App() {
 
 const [pesquisa, setPesquisa] = useState('')
 const [filtro, setFiltro] = useState('Todos')
+const [generoAtivo, setGeneroAtivo] = useState('Todos')
 const [selecionado, setSelecionado] = useState(null)
 
 useEffect(() => {
@@ -193,16 +194,21 @@ const devolverManga = (id) => {
   }))
 }
 
-  const catalogoFiltrado = mangas.filter((manga) => {
-    const correspondePesquisa =
-      manga.titulo.toLowerCase().includes(pesquisa.toLowerCase()) ||
-      manga.autor.toLowerCase().includes(pesquisa.toLowerCase())
+  const generos = ['Todos', ...new Set(mangas.map((manga) => manga.genero))]
 
-    const correspondeFiltro =
-  filtro === 'Todos' || manga.status === filtro
+const catalogoFiltrado = mangas.filter((manga) => {
+  const correspondePesquisa =
+    manga.titulo.toLowerCase().includes(pesquisa.toLowerCase()) ||
+    manga.autor.toLowerCase().includes(pesquisa.toLowerCase())
 
-    return correspondePesquisa && correspondeFiltro
-  })
+  const correspondeFiltro =
+    filtro === 'Todos' || manga.status === filtro
+
+  const correspondeGenero =
+    generoAtivo === 'Todos' || manga.genero === generoAtivo
+
+  return correspondePesquisa && correspondeFiltro && correspondeGenero
+})
 
   return (
     <div className="min-h-screen">
@@ -292,8 +298,25 @@ const devolverManga = (id) => {
             Exibindo {catalogoFiltrado.length} volumes
           </p>
 
+          {/* Filtro por gênero */}
+<div className="mb-5 flex flex-wrap gap-2">
+  {generos.map((genero) => (
+    <button
+      key={genero}
+      onClick={() => setGeneroAtivo(genero)}
+      className={`rounded-full border px-4 py-2 text-sm transition ${
+        generoAtivo === genero
+          ? 'border-gray-900 bg-gray-900 text-white'
+          : 'border-gray-300 bg-white text-gray-700 hover:bg-gray-100'
+      }`}
+    >
+      {genero}
+    </button>
+  ))}
+</div>
+
           {/* Lista de mangás */}
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {catalogoFiltrado.map((manga) => (
               <article
                 key={manga.id}
