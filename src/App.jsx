@@ -2,6 +2,11 @@
 import { useState, useEffect } from 'react'
 import { Switch } from '@/components/ui/switch'
 import { Input } from '@/components/ui/input'
+import { Button } from '@/components/ui/button'
+import {
+  Card,
+  CardContent,
+} from '@/components/ui/card'
 
 const mangasIniciais = [
   {
@@ -347,26 +352,42 @@ const catalogoFiltrado = mangas.filter((manga) => {
         </section>
 
         {/* Informações */}
-        <section className="mb-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
-          <div className="rounded-lg border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900">
-            <p className="text-sm text-gray-500 dark:text-gray-400">Volumes cadastrados</p>
-            <p className="mt-2 text-2xl font-bold">{mangas.length}</p>
-          </div>
+<section className="mb-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
 
-          <div className="rounded-lg border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900">
-            <p className="text-sm text-gray-500 dark:text-gray-400">Disponíveis</p>
-            <p className="mt-2 text-2xl font-bold">
-  {mangas.filter((manga) => manga.status === 'Disponível').length}
-</p>
-          </div>
+  <Card>
+    <CardContent>
+      <p className="text-sm text-muted-foreground">
+        Volumes cadastrados
+      </p>
+      <p className="mt-2 text-2xl font-bold">
+        {mangas.length}
+      </p>
+    </CardContent>
+  </Card>
 
-          <div className="col-span-2 rounded-lg border border-gray-200 bg-white p-5 sm:col-span-1 dark:border-gray-800 dark:bg-gray-900">
-            <p className="text-sm text-gray-500 dark:text-gray-400">Títulos diferentes</p>
-            <p className="mt-2 text-2xl font-bold">
-              {new Set(mangas.map((m) => m.titulo)).size}
-            </p>
-          </div>
-        </section>
+  <Card>
+    <CardContent>
+      <p className="text-sm text-muted-foreground">
+        Disponíveis
+      </p>
+      <p className="mt-2 text-2xl font-bold">
+        {mangas.filter((manga) => manga.status === 'Disponível').length}
+      </p>
+    </CardContent>
+  </Card>
+
+  <Card className="col-span-2 sm:col-span-1">
+    <CardContent>
+      <p className="text-sm text-muted-foreground">
+        Títulos diferentes
+      </p>
+      <p className="mt-2 text-2xl font-bold">
+        {new Set(mangas.map((m) => m.titulo)).size}
+      </p>
+    </CardContent>
+  </Card>
+
+</section>
 
         {/* Catálogo */}
         <section>
@@ -379,12 +400,12 @@ const catalogoFiltrado = mangas.filter((manga) => {
   </p>
 </div>
 
-<button
+<Button
   onClick={() => setMostrarFormulario(!mostrarFormulario)}
-  className="rounded-lg bg-gray-900 px-4 py-2 text-sm text-white transition hover:bg-gray-700 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200"
+  variant="default"
 >
   {mostrarFormulario ? 'Cancelar' : 'Adicionar volume'}
-</button>
+</Button>
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row">
@@ -418,79 +439,73 @@ const catalogoFiltrado = mangas.filter((manga) => {
     </h4>
 
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-      <input
-        type="text"
-        placeholder="Título do mangá"
-        value={novoManga.titulo}
-        onChange={(e) =>
-          setNovoManga({ ...novoManga, titulo: e.target.value })
-        }
-        className="rounded-lg border border-gray-300 bg-white p-3 text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
-        required
-      />
+      <Input
+  type="text"
+  placeholder="Título do mangá"
+  value={novoManga.titulo}
+  onChange={(e) =>
+    setNovoManga({ ...novoManga, titulo: e.target.value })
+  }
+  required
+/>
 
-      <input
+      <Input
         type="text"
         placeholder="Autor"
         value={novoManga.autor}
         onChange={(e) =>
           setNovoManga({ ...novoManga, autor: e.target.value })
         }
-        className="rounded-lg border border-gray-300 bg-white p-3 text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
         required
       />
 
-      <input
+      <Input
         type="number"
         placeholder="Número do volume"
         value={novoManga.volume}
         onChange={(e) =>
           setNovoManga({ ...novoManga, volume: e.target.value })
         }
-        className="rounded-lg border border-gray-300 bg-white p-3 text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
         min="1"
         required
       />
 
-      <input
+      <Input
         type="text"
         placeholder="Gênero"
         value={novoManga.genero}
         onChange={(e) =>
           setNovoManga({ ...novoManga, genero: e.target.value })
         }
-        className="rounded-lg border border-gray-300 bg-white p-3 text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
         required
       />
 
-      <input
+      <Input
         type="number"
         placeholder="Número de páginas"
         value={novoManga.paginas}
         onChange={(e) =>
           setNovoManga({ ...novoManga, paginas: e.target.value })
         }
-        className="rounded-lg border border-gray-300 bg-white p-3 text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
         min="1"
       />
 
-      <input
+      <Input
         type="text"
         placeholder="Caminho da capa (ex: /capas/manga.jpg)"
         value={novoManga.capa}
         onChange={(e) =>
           setNovoManga({ ...novoManga, capa: e.target.value })
         }
-        className="rounded-lg border border-gray-300 bg-white p-3 text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
       />
     </div>
 
-    <button
-      type="submit"
-      className="mt-4 rounded-lg bg-gray-900 px-5 py-2 text-sm text-white transition hover:bg-gray-700 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-200"
-    >
-      Salvar volume
-    </button>
+    <Button
+  type="submit"
+  className="mt-4"
+>
+  Salvar volume
+</Button>
   </form>
 )}
 
@@ -501,17 +516,14 @@ const catalogoFiltrado = mangas.filter((manga) => {
           {/* Filtro por gênero */}
 <div className="mb-5 flex flex-wrap gap-2">
   {generos.map((genero) => (
-    <button
-      key={genero}
-      onClick={() => setGeneroAtivo(genero)}
-      className={`rounded-full border px-4 py-2 text-sm transition ${
-        generoAtivo === genero
-  ? 'border-gray-900 bg-gray-900 text-white dark:border-white dark:bg-white dark:text-gray-900'
-  : 'border-gray-300 bg-white text-gray-500 hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800'
-      }`}
-    >
-      {genero}
-    </button>
+    <Button
+  key={genero}
+  onClick={() => setGeneroAtivo(genero)}
+  variant={generoAtivo === genero ? 'default' : 'outline'}
+  className="rounded-full"
+>
+  {genero}
+</Button>
   ))}
 </div>
 
@@ -559,12 +571,13 @@ const catalogoFiltrado = mangas.filter((manga) => {
   {manga.status}
 </p>
 
-                  <button
-                    onClick={() => setSelecionado(manga)}
-                    className="mt-4 w-full rounded-md border border-gray-300 py-2 text-sm text-gray-700 transition hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
-                  >
-                    Ver detalhes
-                  </button>
+                  <Button
+  onClick={() => setSelecionado(manga)}
+  variant="outline"
+  className="mt-4 w-full"
+>
+  Ver detalhes
+</Button>
                 </div>
               </article>
             ))}
@@ -589,27 +602,27 @@ const catalogoFiltrado = mangas.filter((manga) => {
           </p>
 
           <form onSubmit={registrarReserva} className="space-y-4">
-            <input
-              type="text"
-              placeholder="Seu nome"
-              value={novaReserva.nome}
-              onChange={(e) =>
-                setNovaReserva({ ...novaReserva, nome: e.target.value })
-              }
-              className="w-full rounded-lg border border-gray-300 bg-white p-3 text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
-              required
-            />
+            <Input
+  type="text"
+  placeholder="Seu nome"
+  value={novaReserva.nome}
+  onChange={(e) =>
+    setNovaReserva({ ...novaReserva, nome: e.target.value })
+  }
+  className="w-full"
+  required
+/>
 
-            <input
-              type="email"
-              placeholder="Seu e-mail"
-              value={novaReserva.email}
-              onChange={(e) =>
-                setNovaReserva({ ...novaReserva, email: e.target.value })
-              }
-              className="w-full rounded-lg border border-gray-300 bg-white p-3 text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-white"
-              required
-            />
+            <Input
+  type="email"
+  placeholder="Seu e-mail"
+  value={novaReserva.email}
+  onChange={(e) =>
+    setNovaReserva({ ...novaReserva, email: e.target.value })
+  }
+  className="w-full"
+  required
+/>
 
             <select
               value={novaReserva.mangaId}
@@ -628,12 +641,12 @@ const catalogoFiltrado = mangas.filter((manga) => {
               ))}
             </select>
 
-            <button
-              type="submit"
-              className="rounded-lg bg-gray-900 px-5 py-3 text-sm text-white transition hover:bg-gray-700"
-            >
-              Registrar reserva
-            </button>
+            <Button
+  type="submit"
+  size="lg"
+>
+  Registrar reserva
+</Button>
           </form>
 
           {mensagemReserva && (
@@ -673,12 +686,14 @@ const catalogoFiltrado = mangas.filter((manga) => {
           >
             <div className="mb-5 flex items-center justify-between">
               <h3 className="text-xl font-bold">Detalhes do volume</h3>
-              <button
-                onClick={() => setSelecionado(null)}
-                className="text-xl text-gray-500 dark:text-gray-400"
-              >
-                ×
-              </button>
+              <Button
+  onClick={() => setSelecionado(null)}
+  variant="ghost"
+  size="icon"
+  aria-label="Fechar detalhes"
+>
+  ×
+</Button>
             </div>
 
             
@@ -745,34 +760,35 @@ const catalogoFiltrado = mangas.filter((manga) => {
 </div>
 
 {selecionado.status === 'Disponível' ? (
-  <button
-    onClick={() => emprestarManga(selecionado.id)}
-    className="mt-6 w-full rounded-md bg-gray-900 py-3 text-sm text-white hover:bg-gray-700"
-  >
-    Registrar empréstimo
-  </button>
+  <Button
+  onClick={() => emprestarManga(selecionado.id)}
+  className="mt-6 w-full"
+>
+  Registrar empréstimo
+</Button>
 ) : (
-  <button
-    onClick={() => devolverManga(selecionado.id)}
-    className="mt-6 w-full rounded-md bg-green-700 py-3 text-sm text-white hover:bg-green-800"
-  >
-    Registrar devolução
-  </button>
+  <Button
+  onClick={() => devolverManga(selecionado.id)}
+  className="mt-6 w-full bg-green-700 text-white hover:bg-green-800"
+>
+  Registrar devolução
+</Button>
 )}
 
-<button
+<Button
   onClick={() => excluirManga(selecionado.id)}
-  className="mt-4 w-full rounded-md border border-red-300 py-3 text-sm text-red-600 transition hover:bg-red-50 dark:border-red-800 dark:text-red-400 dark:hover:bg-red-950"
+  variant="destructive"
+  className="mt-4 w-full"
 >
   Excluir volume
-</button>
+</Button>
 
-            <button
-              onClick={() => setSelecionado(null)}
-              className="mt-7 w-full rounded-md bg-gray-900 py-3 text-sm text-white hover:bg-gray-700"
-            >
-              Fechar
-            </button>
+            <Button
+  onClick={() => setSelecionado(null)}
+  className="mt-7 w-full"
+>
+  Fechar
+</Button>
           </div>
         </div>
       )}
