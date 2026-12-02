@@ -314,7 +314,7 @@ const catalogoFiltrado = mangas.filter((manga) => {
 })
 
   return (
-    <div className={temaEscuro ? 'dark min-h-screen' : 'min-h-screen'}>
+    <div className={temaEscuro ? 'dark min-h-screen bg-neutral-900 text-white' : 'min-h-screen bg-[#f5f5f2] text-[#262626]'}>
 
       {/* Cabeçalho */}
       <header className="border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
