@@ -171,6 +171,15 @@ const [novoManga, setNovoManga] = useState({
   capa: '',
 })
 
+const [novaReserva, setNovaReserva] = useState({
+  nome: '',
+  email: '',
+  mangaId: '',
+})
+
+const [reservas, setReservas] = useState([])
+const [mensagemReserva, setMensagemReserva] = useState('')
+
 useEffect(() => {
   localStorage.setItem('mangas', JSON.stringify(mangas))
 }, [mangas])
@@ -242,6 +251,43 @@ const adicionarManga = (e) => {
   })
 
   setMostrarFormulario(false)
+}
+
+const registrarReserva = (e) => {
+  e.preventDefault()
+
+  const emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(novaReserva.email)
+
+  if (!emailValido) {
+    setMensagemReserva('Digite um endereço de e-mail válido.')
+    return
+  }
+
+  const mangaEscolhido = mangas.find(
+    (manga) => manga.id === Number(novaReserva.mangaId)
+  )
+
+  if (!mangaEscolhido) {
+    setMensagemReserva('Selecione um volume válido.')
+    return
+  }
+
+  const reserva = {
+    id: Date.now(),
+    nome: novaReserva.nome,
+    email: novaReserva.email,
+    manga: `${mangaEscolhido.titulo} - Volume ${mangaEscolhido.volume}`,
+  }
+
+  setReservas((listaAtual) => [...listaAtual, reserva])
+
+  setMensagemReserva('Reserva registrada com sucesso!')
+
+  setNovaReserva({
+    nome: '',
+    email: '',
+    mangaId: '',
+  })
 }
 
   const generos = ['Todos', ...new Set(mangas.map((manga) => manga.genero))]
@@ -521,6 +567,88 @@ const catalogoFiltrado = mangas.filter((manga) => {
             </p>
           )}
         </section>
+
+
+        {/* Reservas */}
+        <section className="mt-12 rounded-xl border border-gray-200 bg-white p-6">
+          <h3 className="text-xl font-bold">
+            Reservar um volume
+          </h3>
+
+          <p className="mt-1 mb-5 text-sm text-gray-500">
+            Preencha os dados para registrar uma reserva.
+          </p>
+
+          <form onSubmit={registrarReserva} className="space-y-4">
+            <input
+              type="text"
+              placeholder="Seu nome"
+              value={novaReserva.nome}
+              onChange={(e) =>
+                setNovaReserva({ ...novaReserva, nome: e.target.value })
+              }
+              className="w-full rounded-lg border border-gray-300 p-3"
+              required
+            />
+
+            <input
+              type="email"
+              placeholder="Seu e-mail"
+              value={novaReserva.email}
+              onChange={(e) =>
+                setNovaReserva({ ...novaReserva, email: e.target.value })
+              }
+              className="w-full rounded-lg border border-gray-300 p-3"
+              required
+            />
+
+            <select
+              value={novaReserva.mangaId}
+              onChange={(e) =>
+                setNovaReserva({ ...novaReserva, mangaId: e.target.value })
+              }
+              className="w-full rounded-lg border border-gray-300 p-3"
+              required
+            >
+              <option value="">Selecione um volume</option>
+
+              {mangas.map((manga) => (
+                <option key={manga.id} value={manga.id}>
+                  {manga.titulo} — Volume {manga.volume}
+                </option>
+              ))}
+            </select>
+
+            <button
+              type="submit"
+              className="rounded-lg bg-gray-900 px-5 py-3 text-sm text-white transition hover:bg-gray-700"
+            >
+              Registrar reserva
+            </button>
+          </form>
+
+          {mensagemReserva && (
+            <p className="mt-4 text-sm text-gray-700">
+              {mensagemReserva}
+            </p>
+          )}
+
+          {reservas.length > 0 && (
+            <div className="mt-6 border-t border-gray-200 pt-4">
+              <h4 className="mb-3 font-semibold">
+                Reservas registradas
+              </h4>
+
+              {reservas.map((reserva) => (
+                <div key={reserva.id} className="mb-2 text-sm text-gray-600">
+                  <p><strong>{reserva.nome}</strong> — {reserva.manga}</p>
+                  <p>{reserva.email}</p>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+
 
       </main>
 
