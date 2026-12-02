@@ -141,10 +141,10 @@ function App() {
       )
 
       return {
-  ...mangaInicial,
+  ...(mangaInicial || {}),
   ...mangaSalvo,
-  genero: mangaSalvo.genero || mangaInicial.genero,
-  paginas: mangaSalvo.paginas || mangaInicial.paginas,
+  genero: mangaSalvo.genero || mangaInicial?.genero || '',
+  paginas: mangaSalvo.paginas ?? mangaInicial?.paginas ?? 0,
 }
     })
   }
@@ -159,6 +159,17 @@ const [pesquisa, setPesquisa] = useState('')
 const [filtro, setFiltro] = useState('Todos')
 const [generoAtivo, setGeneroAtivo] = useState('Todos')
 const [selecionado, setSelecionado] = useState(null)
+
+const [mostrarFormulario, setMostrarFormulario] = useState(false)
+
+const [novoManga, setNovoManga] = useState({
+  titulo: '',
+  volume: '',
+  autor: '',
+  genero: '',
+  paginas: '',
+  capa: '',
+})
 
 useEffect(() => {
   localStorage.setItem('mangas', JSON.stringify(mangas))
@@ -192,6 +203,45 @@ const devolverManga = (id) => {
     ...atual,
     status: 'Disponível',
   }))
+}
+
+const excluirManga = (id) => {
+  const confirmar = window.confirm(
+    'Tem certeza de que deseja excluir este volume?'
+  )
+
+  if (!confirmar) return
+
+  setMangas((listaAtual) =>
+    listaAtual.filter((manga) => manga.id !== id)
+  )
+
+  setSelecionado(null)
+}
+
+const adicionarManga = (e) => {
+  e.preventDefault()
+
+  const manga = {
+    ...novoManga,
+    id: Math.max(0, ...mangas.map((m) => m.id)) + 1,
+    volume: Number(novoManga.volume),
+    paginas: Number(novoManga.paginas) || 0,
+    status: 'Disponível',
+  }
+
+  setMangas((listaAtual) => [...listaAtual, manga])
+
+  setNovoManga({
+    titulo: '',
+    volume: '',
+    autor: '',
+    genero: '',
+    paginas: '',
+    capa: '',
+  })
+
+  setMostrarFormulario(false)
 }
 
   const generos = ['Todos', ...new Set(mangas.map((manga) => manga.genero))]
@@ -267,10 +317,19 @@ const catalogoFiltrado = mangas.filter((manga) => {
         <section>
           <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-              <h3 className="text-xl font-bold">Catálogo</h3>
-              <p className="text-sm text-gray-500">
-                Todos os volumes da coleção
-              </p>
+              <div>
+  <h3 className="text-xl font-bold">Catálogo</h3>
+  <p className="text-sm text-gray-500">
+    Todos os volumes da coleção
+  </p>
+</div>
+
+<button
+  onClick={() => setMostrarFormulario(!mostrarFormulario)}
+  className="rounded-lg bg-gray-900 px-4 py-2 text-sm text-white transition hover:bg-gray-700"
+>
+  {mostrarFormulario ? 'Cancelar' : 'Adicionar volume'}
+</button>
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row">
@@ -293,6 +352,92 @@ const catalogoFiltrado = mangas.filter((manga) => {
               </select>
             </div>
           </div>
+
+{mostrarFormulario && (
+  <form
+    onSubmit={adicionarManga}
+    className="mb-6 rounded-xl border border-gray-200 bg-white p-5"
+  >
+    <h4 className="mb-4 text-lg font-semibold">
+      Cadastrar novo volume
+    </h4>
+
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <input
+        type="text"
+        placeholder="Título do mangá"
+        value={novoManga.titulo}
+        onChange={(e) =>
+          setNovoManga({ ...novoManga, titulo: e.target.value })
+        }
+        className="rounded-lg border border-gray-300 p-3"
+        required
+      />
+
+      <input
+        type="text"
+        placeholder="Autor"
+        value={novoManga.autor}
+        onChange={(e) =>
+          setNovoManga({ ...novoManga, autor: e.target.value })
+        }
+        className="rounded-lg border border-gray-300 p-3"
+        required
+      />
+
+      <input
+        type="number"
+        placeholder="Número do volume"
+        value={novoManga.volume}
+        onChange={(e) =>
+          setNovoManga({ ...novoManga, volume: e.target.value })
+        }
+        className="rounded-lg border border-gray-300 p-3"
+        min="1"
+        required
+      />
+
+      <input
+        type="text"
+        placeholder="Gênero"
+        value={novoManga.genero}
+        onChange={(e) =>
+          setNovoManga({ ...novoManga, genero: e.target.value })
+        }
+        className="rounded-lg border border-gray-300 p-3"
+        required
+      />
+
+      <input
+        type="number"
+        placeholder="Número de páginas"
+        value={novoManga.paginas}
+        onChange={(e) =>
+          setNovoManga({ ...novoManga, paginas: e.target.value })
+        }
+        className="rounded-lg border border-gray-300 p-3"
+        min="1"
+      />
+
+      <input
+        type="text"
+        placeholder="Caminho da capa (ex: /capas/manga.jpg)"
+        value={novoManga.capa}
+        onChange={(e) =>
+          setNovoManga({ ...novoManga, capa: e.target.value })
+        }
+        className="rounded-lg border border-gray-300 p-3"
+      />
+    </div>
+
+    <button
+      type="submit"
+      className="mt-4 rounded-lg bg-gray-900 px-5 py-2 text-sm text-white transition hover:bg-gray-700"
+    >
+      Salvar volume
+    </button>
+  </form>
+)}
 
           <p className="mb-4 text-sm text-gray-500">
             Exibindo {catalogoFiltrado.length} volumes
@@ -403,13 +548,29 @@ const catalogoFiltrado = mangas.filter((manga) => {
 <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
 
   {/* Capa do mangá */}
-  <div className="flex justify-center rounded-lg bg-gray-100 p-3 sm:w-1/2">
+<div className="flex min-h-64 justify-center rounded-lg bg-gray-100 p-3 sm:w-1/2">
+  {selecionado.capa ? (
     <img
       src={selecionado.capa}
       alt={`Capa de ${selecionado.titulo}`}
       className="max-h-72 w-auto object-contain"
     />
-  </div>
+  ) : (
+    <div className="flex flex-col items-center justify-center p-5 text-center">
+      <p className="text-xs uppercase tracking-widest text-gray-400">
+        {selecionado.autor}
+      </p>
+
+      <h4 className="mt-3 text-lg font-bold">
+        {selecionado.titulo}
+      </h4>
+
+      <p className="mt-2 text-sm text-gray-500">
+        Volume {selecionado.volume}
+      </p>
+    </div>
+  )}
+</div>
 
   {/* Informações */}
   <div className="flex-1">
@@ -461,6 +622,13 @@ const catalogoFiltrado = mangas.filter((manga) => {
     Registrar devolução
   </button>
 )}
+
+<button
+  onClick={() => excluirManga(selecionado.id)}
+  className="mt-4 w-full rounded-md border border-red-300 py-3 text-sm text-red-600 transition hover:bg-red-50"
+>
+  Excluir volume
+</button>
 
             <button
               onClick={() => setSelecionado(null)}
