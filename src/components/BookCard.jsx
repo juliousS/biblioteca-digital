@@ -8,13 +8,13 @@ function BookCard({
   onConsultar,
 }) {
   return (
-    <article className="overflow-hidden rounded-lg border border-gray-200 bg-white transition hover:border-gray-400 dark:border-gray-800 dark:bg-gray-900 dark:hover:border-gray-600">
+    <article className="group overflow-hidden rounded-lg border border-gray-200 bg-white transition hover:border-gray-400 hover:shadow-lg dark:border-gray-800 dark:bg-gray-900 dark:hover:border-gray-600">
       <div className="flex h-56 items-center justify-center bg-gray-100 dark:bg-gray-800">
         {manga.capa ? (
           <img
             src={manga.capa}
             alt={`Capa de ${manga.titulo} - Volume ${manga.volume}`}
-            className="h-full w-full object-contain"
+            className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
           />
         ) : (
           <div className="p-5 text-center">

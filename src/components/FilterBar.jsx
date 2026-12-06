@@ -26,7 +26,7 @@ function FilterBar({
           <select
             value={filtro}
             onChange={(e) => setFiltro(e.target.value)}
-            className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 outline-none dark:border-gray-700 dark:bg-gray-900 dark:text-white"
+            className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
           >
             <option>Todos</option>
             <option>Disponível</option>
