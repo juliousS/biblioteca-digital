@@ -6,6 +6,7 @@ import {
   Card,
   CardContent,
 } from '@/components/ui/card'
+import { subscribe, emit } from './events/eventBus'
 
 const mangasIniciais = [
   {
@@ -165,6 +166,7 @@ const [filtro, setFiltro] = useState('Todos')
 const [generoAtivo, setGeneroAtivo] = useState('Todos')
 const [selecionado, setSelecionado] = useState(null)
 const [temaEscuro, setTemaEscuro] = useState(false)
+const [consultas, setConsultas] = useState({})
 
 const [mostrarFormulario, setMostrarFormulario] = useState(false)
 
@@ -199,6 +201,8 @@ const emprestarManga = (id) => {
     )
   )
 
+  emit('manga:emprestado', { id })
+
   setSelecionado((atual) => ({
     ...atual,
     status: 'Emprestado',
@@ -214,10 +218,44 @@ const devolverManga = (id) => {
     )
   )
 
+  emit('manga:devolvido', { id })
+
   setSelecionado((atual) => ({
     ...atual,
     status: 'Disponível',
   }))
+}
+
+const consultarDisponibilidade = (id) => {
+  const manga = mangas.find((item) => item.id === id)
+
+  if (!manga) return
+
+  setConsultas((atual) => ({
+    ...atual,
+    [id]: {
+      carregando: true,
+      resultado: '',
+    },
+  }))
+
+  new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(
+        manga.status === 'Disponível'
+          ? 'Este volume está disponível.'
+          : 'Este volume está emprestado.'
+      )
+    }, 1500)
+  }).then((resultado) => {
+    setConsultas((atual) => ({
+      ...atual,
+      [id]: {
+        carregando: false,
+        resultado,
+      },
+    }))
+  })
 }
 
 const excluirManga = (id) => {
@@ -226,6 +264,8 @@ const excluirManga = (id) => {
   )
 
   if (!confirmar) return
+
+  emit('manga:excluido', { id })
 
   setMangas((listaAtual) =>
     listaAtual.filter((manga) => manga.id !== id)
@@ -246,6 +286,8 @@ const adicionarManga = (e) => {
   }
 
   setMangas((listaAtual) => [...listaAtual, manga])
+
+  emit('manga:adicionado', { id: manga.id })
 
   setNovoManga({
     titulo: '',
@@ -577,6 +619,24 @@ const catalogoFiltrado = mangas.filter((manga) => {
 >
   Ver detalhes
 </Button>
+
+<Button
+  variant="outline"
+  className="mt-2 w-full"
+  onClick={() => consultarDisponibilidade(manga.id)}
+  disabled={consultas[manga.id]?.carregando}
+>
+  {consultas[manga.id]?.carregando
+    ? 'Consultando...'
+    : 'Consultar disponibilidade'}
+</Button>
+
+{consultas[manga.id]?.resultado && (
+  <p className="mt-2 text-sm text-muted-foreground">
+    {consultas[manga.id].resultado}
+  </p>
+)}
+
                 </div>
               </article>
             ))}
