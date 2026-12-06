@@ -167,6 +167,7 @@ const [generoAtivo, setGeneroAtivo] = useState('Todos')
 const [selecionado, setSelecionado] = useState(null)
 const [temaEscuro, setTemaEscuro] = useState(false)
 const [consultas, setConsultas] = useState({})
+const [atividades, setAtividades] = useState([])
 
 const [mostrarFormulario, setMostrarFormulario] = useState(false)
 
@@ -190,6 +191,68 @@ const [mensagemReserva, setMensagemReserva] = useState('')
 
 useEffect(() => {
   localStorage.setItem('mangas', JSON.stringify(mangas))
+}, [mangas])
+
+useEffect(() => {
+  const registrarAtividade = (mensagem) => {
+    setAtividades((lista) => [
+      {
+        id: Date.now() + Math.random(),
+        mensagem,
+      },
+      ...lista,
+    ])
+  }
+
+  const cancelarEmprestimo = subscribe('manga:emprestado', ({ id }) => {
+    const manga = mangas.find((item) => item.id === id)
+
+    if (manga) {
+      registrarAtividade(
+        `${manga.titulo} — Volume ${manga.volume} foi emprestado.`
+      )
+    }
+  })
+
+  const cancelarDevolucao = subscribe('manga:devolvido', ({ id }) => {
+    const manga = mangas.find((item) => item.id === id)
+
+    if (manga) {
+      registrarAtividade(
+        `${manga.titulo} — Volume ${manga.volume} foi devolvido.`
+      )
+    }
+  })
+
+  const cancelarExclusao = subscribe('manga:excluido', ({ id }) => {
+    const manga = mangas.find((item) => item.id === id)
+
+    if (manga) {
+      registrarAtividade(
+        `${manga.titulo} — Volume ${manga.volume} foi excluído.`
+      )
+    }
+  })
+
+  const cancelarCadastro = subscribe('manga:adicionado', ({ manga }) => {
+    registrarAtividade(
+      `${manga.titulo} — Volume ${manga.volume} foi cadastrado.`
+    )
+  })
+
+  const cancelarReserva = subscribe('reserva:registrada', ({ reserva }) => {
+    registrarAtividade(
+      `Reserva registrada por ${reserva.nome}: ${reserva.manga}.`
+    )
+  })
+
+  return () => {
+    cancelarEmprestimo()
+    cancelarDevolucao()
+    cancelarExclusao()
+    cancelarCadastro()
+    cancelarReserva()
+  }
 }, [mangas])
 
 const emprestarManga = (id) => {
@@ -287,7 +350,7 @@ const adicionarManga = (e) => {
 
   setMangas((listaAtual) => [...listaAtual, manga])
 
-  emit('manga:adicionado', { id: manga.id })
+  emit('manga:adicionado', { manga })
 
   setNovoManga({
     titulo: '',
@@ -328,6 +391,8 @@ const registrarReserva = (e) => {
   }
 
   setReservas((listaAtual) => [...listaAtual, reserva])
+
+  emit('reserva:registrada', { reserva })
 
   setMensagemReserva('Reserva registrada com sucesso!')
 
@@ -730,6 +795,30 @@ const catalogoFiltrado = mangas.filter((manga) => {
           )}
         </section>
 
+<section className="mt-12 rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
+  <h3 className="text-xl font-bold">Atividades recentes</h3>
+
+  <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+    Histórico das ações realizadas na biblioteca.
+  </p>
+
+  {atividades.length === 0 ? (
+    <p className="mt-4 text-sm text-gray-500 dark:text-gray-400">
+      Nenhuma atividade registrada ainda.
+    </p>
+  ) : (
+    <ul className="mt-4 space-y-3">
+      {atividades.slice(0, 10).map((atividade) => (
+        <li
+          key={atividade.id}
+          className="border-b border-gray-100 pb-3 text-sm text-gray-700 last:border-0 dark:border-gray-800 dark:text-gray-300"
+        >
+          {atividade.mensagem}
+        </li>
+      ))}
+    </ul>
+  )}
+</section>
 
       </main>
 
