@@ -16,8 +16,11 @@ O sistema permite visualizar os volumes cadastrados, consultar informações, ac
 - Consulta assíncrona da disponibilidade dos volumes.
 - Sistema de reservas com validação de dados.
 - Painel de atividades recentes.
+- Indicadores de volumes cadastrados, disponíveis, emprestados e títulos diferentes.
 - Alternância entre tema claro e escuro.
 - Salvamento automático dos mangás no navegador.
+- Interface responsiva para diferentes tamanhos de tela.
+- Efeitos de interação nos cards e indicadores de foco para navegação por teclado.
 
 ## Tecnologias utilizadas
 
@@ -33,7 +36,7 @@ O sistema permite visualizar os volumes cadastrados, consultar informações, ac
 1. Clone este repositório:
 
    ```bash
-   git clone https://github.com/juliouSS/biblioteca-digital.git
+   git clone https://github.com/juliousS/biblioteca-digital.git
    ```
 
 2. Entre na pasta do projeto:
