@@ -6,7 +6,7 @@ import {
 
 function StatsCards({ mangas }) {
   return (
-    <section className="mb-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
+    <section className="mb-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
 
       <Card>
         <CardContent>
@@ -30,7 +30,18 @@ function StatsCards({ mangas }) {
         </CardContent>
       </Card>
 
-      <Card className="col-span-2 sm:col-span-1">
+      <Card>
+        <CardContent>
+          <p className="text-sm text-muted-foreground">
+            Volumes emprestados
+          </p>
+          <p className="mt-2 text-2xl font-bold">
+            {mangas.filter((manga) => manga.status === 'Emprestado').length}
+          </p>
+        </CardContent>
+      </Card>
+
+      <Card>
         <CardContent>
           <p className="text-sm text-muted-foreground">
             Títulos diferentes
