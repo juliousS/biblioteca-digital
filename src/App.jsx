@@ -1,16 +1,12 @@
 import { useState, useEffect } from 'react'
-import { Switch } from '@/components/ui/switch'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
-import {
-  Card,
-  CardContent,
-} from '@/components/ui/card'
 import { subscribe, emit } from './events/eventBus'
 import Header from './components/Header'
 import StatsCards from './components/StatsCards'
-import BookCard from './components/BookCard'
+import BookGrid from './components/BookGrid'
 import FilterBar from './components/FilterBar'
+import BookModal from './components/BookModal'
 
 const mangasIniciais = [
   {
@@ -451,42 +447,20 @@ const catalogoFiltrado = mangas.filter((manga) => {
         {/* Catálogo */}
         <section>
           <div className="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div>
-              <div>
-  <h3 className="text-xl font-bold">Catálogo</h3>
-  <p className="text-sm text-gray-500 dark:text-gray-400">
-    Todos os volumes da coleção
-  </p>
+  <div>
+    <h3 className="text-xl font-bold">Catálogo</h3>
+    <p className="text-sm text-gray-500 dark:text-gray-400">
+      Todos os volumes da coleção
+    </p>
+  </div>
+
+  <Button
+    onClick={() => setMostrarFormulario(!mostrarFormulario)}
+    variant="default"
+  >
+    {mostrarFormulario ? 'Cancelar' : 'Adicionar volume'}
+  </Button>
 </div>
-
-<Button
-  onClick={() => setMostrarFormulario(!mostrarFormulario)}
-  variant="default"
->
-  {mostrarFormulario ? 'Cancelar' : 'Adicionar volume'}
-</Button>
-            </div>
-
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <input
-                type="text"
-                placeholder="Pesquisar mangá ou autor..."
-                value={pesquisa}
-                onChange={(e) => setPesquisa(e.target.value)}
-                className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 outline-none focus:border-gray-600 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
-              />
-
-              <select
-                value={filtro}
-                onChange={(e) => setFiltro(e.target.value)}
-                className="rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm text-gray-900 outline-none dark:border-gray-700 dark:bg-gray-900 dark:text-white"
-              >
-                <option>Todos</option>
-                <option>Disponível</option>
-                <option>Emprestado</option>
-              </select>
-            </div>
-          </div>
 
 {mostrarFormulario && (
   <form
@@ -568,42 +542,24 @@ const catalogoFiltrado = mangas.filter((manga) => {
   </form>
 )}
 
-          <p className="mb-4 text-sm text-gray-500 dark:text-gray-400">
-            Exibindo {catalogoFiltrado.length} volumes
-          </p>
-
-          {/* Filtro por gênero */}
-<div className="mb-5 flex flex-wrap gap-2">
-  {generos.map((genero) => (
-    <Button
-  key={genero}
-  onClick={() => setGeneroAtivo(genero)}
-  variant={generoAtivo === genero ? 'default' : 'outline'}
-  className="rounded-full"
->
-  {genero}
-</Button>
-  ))}
-</div>
+          <FilterBar
+  pesquisa={pesquisa}
+  setPesquisa={setPesquisa}
+  filtro={filtro}
+  setFiltro={setFiltro}
+  generos={generos}
+  generoAtivo={generoAtivo}
+  setGeneroAtivo={setGeneroAtivo}
+  quantidade={catalogoFiltrado.length}
+/>
 
           {/* Lista de mangás */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {catalogoFiltrado.map((manga) => (
-  <BookCard
-    key={manga.id}
-    manga={manga}
-    consultas={consultas}
-    onSelecionar={setSelecionado}
-    onConsultar={consultarDisponibilidade}
-  />
-))}
-          </div>
-
-          {catalogoFiltrado.length === 0 && (
-            <p className="py-12 text-center text-sm text-gray-500 dark:text-gray-400">
-              Nenhum mangá encontrado.
-            </p>
-          )}
+          <BookGrid
+  mangas={catalogoFiltrado}
+  consultas={consultas}
+  onSelecionar={setSelecionado}
+  onConsultar={consultarDisponibilidade}
+/>
         </section>
 
 
@@ -715,123 +671,13 @@ const catalogoFiltrado = mangas.filter((manga) => {
       </main>
 
       {/* Detalhes do mangá */}
-      {selecionado && (
-        <div
-          className="fixed inset-0 z-10 flex items-center justify-center bg-black/40 p-4"
-          onClick={() => setSelecionado(null)}
-        >
-          <div
-            className="w-full max-w-lg rounded-lg bg-white p-6 dark:bg-gray-900 dark:text-white"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="mb-5 flex items-center justify-between">
-              <h3 className="text-xl font-bold">Detalhes do volume</h3>
-              <Button
-  onClick={() => setSelecionado(null)}
-  variant="ghost"
-  size="icon"
-  aria-label="Fechar detalhes"
->
-  ×
-</Button>
-            </div>
-
-            
-<div className="flex flex-col gap-5 sm:flex-row sm:items-start">
-
-  {/* Capa do mangá */}
-<div className="flex min-h-64 justify-center rounded-lg bg-gray-100 dark:bg-gray-800 p-3 sm:w-1/2">
-  {selecionado.capa ? (
-    <img
-      src={selecionado.capa}
-      alt={`Capa de ${selecionado.titulo}`}
-      className="max-h-72 w-auto object-contain"
-    />
-  ) : (
-    <div className="flex flex-col items-center justify-center p-5 text-center">
-      <p className="text-xs uppercase tracking-widest text-gray-400">
-        {selecionado.autor}
-      </p>
-
-      <h4 className="mt-3 text-lg font-bold">
-        {selecionado.titulo}
-      </h4>
-
-      <p className="text-sm text-gray-500 dark:text-gray-400">
-        Volume {selecionado.volume}
-      </p>
-    </div>
-  )}
-</div>
-
-  {/* Informações */}
-  <div className="flex-1">
-    <h4 className="text-2xl font-bold">
-      {selecionado.titulo}
-    </h4>
-
-    <div className="mt-5 space-y-3 text-sm">
-      <p>
-        <strong>Autor:</strong> {selecionado.autor}
-      </p>
-
-      <p>
-  <strong>Volume:</strong> {selecionado.volume}
-</p>
-
-{selecionado.genero && (
-  <p>
-    <strong>Gênero:</strong> {selecionado.genero}
-  </p>
-)}
-
-{selecionado.paginas > 0 && (
-  <p>
-    <strong>Páginas:</strong> {selecionado.paginas}
-  </p>
-)}
-
-<p>
-  <strong>Status:</strong> {selecionado.status}
-</p>
-    </div>
-  </div>
-
-</div>
-
-{selecionado.status === 'Disponível' ? (
-  <Button
-  onClick={() => emprestarManga(selecionado.id)}
-  className="mt-6 w-full"
->
-  Registrar empréstimo
-</Button>
-) : (
-  <Button
-  onClick={() => devolverManga(selecionado.id)}
-  className="mt-6 w-full bg-green-700 text-white hover:bg-green-800"
->
-  Registrar devolução
-</Button>
-)}
-
-<Button
-  onClick={() => excluirManga(selecionado.id)}
-  variant="destructive"
-  className="mt-4 w-full"
->
-  Excluir volume
-</Button>
-
-            <Button
-  onClick={() => setSelecionado(null)}
-  className="mt-7 w-full"
->
-  Fechar
-</Button>
-          </div>
-        </div>
-      )}
+      <BookModal
+  manga={selecionado}
+  onFechar={() => setSelecionado(null)}
+  onEmprestar={emprestarManga}
+  onDevolver={devolverManga}
+  onExcluir={excluirManga}
+/>
 
       <footer className="mt-16 border-t border-gray-200 bg-white px-6 py-6 text-center text-sm text-gray-500 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-400">
   Biblioteca Digital — Projeto acadêmico
